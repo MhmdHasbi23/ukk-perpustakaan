@@ -8,7 +8,7 @@
 .navbar-modern {
     position: fixed;
     top: 10px;
-    left: 290px;
+    left: 280px; /* Jarak dari sidebar desktop */
     right: 10px;
     height: 60px;
     background: #000000;
@@ -19,11 +19,10 @@
     align-items: center;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     z-index: 1000;
-    /* Di bawah sidebar tapi di atas konten */
     transition: all 0.3s ease;
 }
 
-/* TOGGLE BUTTON (MOBILE) */
+/* TOGGLE BUTTON (Hanya muncul di Mobile) */
 .btn-sidebar-toggle {
     display: none;
     background: none;
@@ -34,25 +33,13 @@
     cursor: pointer;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991.98px) {
     .navbar-modern {
-        left: 10px;
+        left: 10px; /* Navbar full width di mobile */
     }
-
     .btn-sidebar-toggle {
         display: block;
     }
-}
-
-.search-box {
-    background: #111111 !important;
-    border-radius: 10px;
-    padding: 6px 12px;
-    width: 250px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    outline: none;
-    font-size: 14px;
-    color: var(--text-main);
 }
 
 .nav-right {
@@ -125,14 +112,12 @@
 }
 
 @media (max-width: 768px) {
-    .profile span {
-        display: none;
-    }
+    .profile span { display: none; }
 }
 </style>
 
 <nav class="navbar-modern">
-    <button id="sidebarToggleBtn" class="btn btn-light d-md-none">
+    <button id="sidebarToggleBtn" class="btn-sidebar-toggle">
         <i class="bi bi-list"></i>
     </button>
 
@@ -165,8 +150,7 @@
             </div>
 
             <ul class="dropdown-menu dropdown-menu-end">
-                <li><a href="{{ route('profile.show') }}" class="dropdown-item"><i class="bi bi-person me-2"></i>
-                        Profile</a></li>
+                <li><a href="{{ route('profile.show') }}" class="dropdown-item"><i class="bi bi-person me-2"></i> Profile</a></li>
                 <li>
                     <button class="dropdown-item text-danger" onclick="document.getElementById('logout-form').submit()">
                         <i class="bi bi-box-arrow-right me-2"></i> Logout
@@ -176,5 +160,3 @@
         </div>
     </div>
 </nav>
-
-<form id="logout-form" method="POST" action="{{ route('logout') }}" class="d-none">@csrf</form>

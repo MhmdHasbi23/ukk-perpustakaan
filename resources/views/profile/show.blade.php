@@ -14,35 +14,45 @@
     --border: rgba(255,255,255,0.08);
 }
 
-/* HEADER */
-.page-header h3 {
-    color: var(--text-main);
-}
+/* PAGE */
+.page-header h3 { color: var(--text-main); }
+.page-header p { color: var(--text-muted); }
 
-.page-header p {
-    color: var(--text-muted);
-}
-
-/* ALERT DARK */
+/* ALERT */
 .alert {
     background: #111111;
     border: 1px solid var(--border);
     color: var(--text-main);
+    border-radius: 10px;
 }
 
 /* CARD */
 .card {
     background: #111111;
     border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 14px;
+    border-radius: 16px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.6);
     color: var(--text-main);
+    overflow: hidden;
+}
+
+/* CARD HEADER */
+.card-header {
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    padding: 16px 20px;
+}
+
+/* CARD BODY */
+.card-body {
+    padding: 20px;
 }
 
 /* LABEL */
 .form-label {
     color: var(--text-muted);
     font-size: 13px;
+    margin-bottom: 6px;
 }
 
 /* INPUT */
@@ -51,67 +61,52 @@
     border: 1px solid rgba(255,255,255,0.10) !important;
     color: var(--text-main) !important;
     border-radius: 10px;
+    padding: 10px;
 }
 
-/* REMOVE BLUE EFFECT */
+/* FOCUS */
 .form-control:focus {
     border-color: var(--border) !important;
     box-shadow: none !important;
-    background: #0b0b0b !important;
 }
 
-/* TEXTAREA */
-textarea.form-control {
-    background: #0b0b0b !important;
-}
-
-/* ================= BUTTON (UPDATED - KONSISTEN DARK ELEGANT) ================= */
+/* BUTTON */
 .btn-primary {
     background: linear-gradient(135deg, #2563eb, #3b82f6);
     border: none;
-    color: #ffffff;
-    font-weight: 500;
     border-radius: 10px;
-    padding: 8px 16px;
-    transition: all 0.25s ease;
+    padding: 9px 16px;
 }
 
-/* HOVER */
 .btn-primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(59,130,246,0.25);
-    background: linear-gradient(135deg, #1d4ed8, #2563eb);
-    color: #fff;
-}
-
-/* ACTIVE / FOCUS (NO BLUE) */
-.btn-primary:focus,
-.btn-primary:active {
-    box-shadow: none !important;
-    outline: none !important;
-}
-
-/* BADGE */
-.badge {
-    font-size: 12px;
-    padding: 6px 10px;
 }
 
 /* FOTO */
 .foto-profile {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
     border-radius: 50%;
     border: 2px solid rgba(59,130,246,0.4);
 }
 
-/* READONLY INPUT */
+/* SECTION TITLE */
+.section-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* READONLY */
 input[readonly] {
     background: #0f0f0f !important;
     color: #9ca3af !important;
 }
 
-/* H6 TITLE */
-h6 {
-    color: var(--text-main);
+/* SPACING FIX */
+.form-group {
+    margin-bottom: 14px;
 }
 </style>
 
@@ -138,68 +133,70 @@ h6 {
 
 <div class="row g-4">
 
+    <!-- INFORMASI AKUN -->
     <div class="col-lg-6">
         <div class="card h-100">
+            <div class="card-header">
+                <div class="section-title">Informasi Akun</div>
+            </div>
+
             <div class="card-body">
-
-                <h6 class="fw-semibold mb-3">Informasi Akun</h6>
-
                 <form action="{{ route('profile.update') }}" method="POST">
                     @csrf
                     @method('PUT')
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label class="form-label">Nama Lengkap</label>
-                        <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror"
+                        <input type="text" name="nama" class="form-control"
                             value="{{ old('nama', $user->nama) }}">
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label class="form-label">Username</label>
-                        <input type="text" name="username" class="form-control @error('username') is-invalid @enderror"
+                        <input type="text" name="username" class="form-control"
                             value="{{ old('username', $user->username) }}">
                     </div>
 
-                    <div class="mb-4">
+                    <div class="form-group">
                         <label class="form-label">Email</label>
-                        <input type="email" name="email" class="form-control @error('email') is-invalid @enderror"
+                        <input type="email" name="email" class="form-control"
                             value="{{ old('email', $user->email) }}">
                     </div>
 
-                    <button class="btn btn-primary">Simpan Perubahan</button>
-
+                    <button class="btn btn-primary mt-2">Simpan Perubahan</button>
                 </form>
             </div>
         </div>
     </div>
 
+    <!-- PASSWORD -->
     <div class="col-lg-6">
         <div class="card h-100">
+            <div class="card-header">
+                <div class="section-title">Keamanan Akun</div>
+            </div>
+
             <div class="card-body">
-
-                <h6 class="fw-semibold mb-3">Keamanan Akun</h6>
-
                 <form action="{{ route('profile.password') }}" method="POST">
                     @csrf
                     @method('PUT')
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label class="form-label">Password Lama</label>
                         <input type="password" name="current_password" class="form-control">
                     </div>
 
-                    <div class="mb-3">
+                    <div class="form-group">
                         <label class="form-label">Password Baru</label>
                         <input type="password" name="new_password" class="form-control">
                     </div>
 
-                    <div class="mb-4">
+                    <div class="form-group">
                         <label class="form-label">Konfirmasi Password</label>
                         <input type="password" name="new_password_confirmation" class="form-control">
                     </div>
 
-                    <button class="btn btn-primary">Simpan Password</button>
-
+                    <button class="btn btn-primary mt-2">Simpan Password</button>
                 </form>
             </div>
         </div>
@@ -209,14 +206,17 @@ h6 {
 
 @if($user->role === 'peminjam')
 <div class="card mt-4">
-    <div class="card-body">
+    <div class="card-header">
+        <div class="section-title">Profil Siswa</div>
+    </div>
 
-        <h6 class="fw-semibold mb-4">Profil Siswa</h6>
+    <div class="card-body">
 
         <form action="{{ route('profile.siswa.update') }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
+            <!-- FOTO -->
             <div class="text-center mb-4">
                 <img src="{{ optional($user->profilSiswa)->foto ? asset('storage/'.$user->profilSiswa->foto) : asset('storage/profil/default.png') }}"
                     class="foto-profile mb-2">
@@ -236,6 +236,7 @@ h6 {
                 </div>
             </div>
 
+            <!-- FORM -->
             <div class="row g-3">
 
                 <div class="col-md-6">

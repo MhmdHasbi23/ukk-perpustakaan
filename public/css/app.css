@@ -5,13 +5,15 @@
     --color-sidebar: #458291;
     --color-sidebar-hover: #4a808a;
 
-    --color-bg: #F8FAFC;
-    --color-border: #E2E8F0;
-    --color-text-muted: #64748B;
+    /* Perubahan utama pada background */
+    --color-bg: #111111; 
+    --color-border: #333333; 
+    --color-text-muted: #94A3B8;
 }
 
 body {
-    background: var(--color-bg);
+    background: #111111 !important;
+    color: #ffffff;
 }
 
 .foto-profile {
@@ -20,7 +22,6 @@ body {
     object-fit: cover;
     border-radius: 50%;
     border: 3px solid #dee2e6;
-
     padding: 3px;
     background: #fff;
 }
@@ -40,6 +41,7 @@ body {
     transition: 0.2s;
 }
 
+/* Duplikasi sesuai kode asli */
 .nav-link.active {
     background-color: rgba(255,255,255,0.15);
     border-radius: 8px;
@@ -49,6 +51,7 @@ body {
     transform: rotate(180deg);
     transition: 0.3s;
 }
+
 .sidebar {
     z-index: 9999 !important;
 }
@@ -56,6 +59,7 @@ body {
 .sidebar-overlay {
     z-index: 9998 !important;
 }
+
 .sidebar .collapse {
     transition: all 0.25s ease;
 }
@@ -80,22 +84,70 @@ body {
     border: none;
 }
 
-.form-control {
+/* ============================================================
+   FIX FORM ELEMENTS (INPUT, SELECT, TEXTAREA, DATE)
+   ============================================================ */
+.form-control, 
+.form-select,
+input[type="text"], 
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"], 
+input[type="search"],
+textarea,
+select {
     height: 42px;
     font-size: 0.9rem;
+    background-color: #1a1a1a !important; 
+    border: 1px solid #444 !important;
+    color: #ffffff !important;
+    border-radius: 8px !important;
+    color-scheme: dark; /* Menjadikan icon kalender dan picker otomatis putih/terang */
 }
 
-.form-control:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 0.15rem rgba(79,70,229,0.15);
+/* Menyesuaikan placeholder agar tidak terlalu gelap */
+::placeholder {
+    color: #64748b !important;
+    opacity: 1;
 }
 
+.form-control:focus, 
+.form-select:focus,
+textarea:focus {
+    background-color: #222 !important;
+    color: #ffffff !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 0.15rem rgba(79,70,229,0.15) !important;
+}
+
+/* Menyesuaikan dropdown option */
+select option {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+/* Khusus Textarea agar tingginya dinamis */
+textarea.form-control {
+    height: auto;
+    min-height: 100px;
+}
+
+/* ============================================================
+   TABLE & PAGINATION STYLE
+   ============================================================ */
 .table-modern {
     font-size: 0.9rem;
+    color: #fff;
+    background-color: #111111 !important;
 }
 
-.table-modern thead {
-    background: #f1f5f9;
+.table-modern thead, 
+.table-modern thead tr, 
+.table-modern thead th {
+    background-color: #1a1a1a !important; 
+    color: #ffffff !important;
+    border-bottom: 1px solid #333 !important;
 }
 
 .table-modern th {
@@ -106,21 +158,38 @@ body {
 .table-modern td {
     padding: 12px;
     vertical-align: middle;
+    background-color: #111111 !important;
+    border-bottom: 1px solid #222 !important;
+    color: #ffffff !important;
 }
 
-.table-modern tbody tr:hover {
-    background: #f9fafb;
+.table-modern tbody tr:hover td {
+    background-color: #1a1a1a !important;
 }
 
+/* Pagination / Footer / Card Footer */
+.card-footer, 
+.table-responsive + div, 
+.pagination-container {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border-top: 1px solid #333 !important;
+    padding: 15px;
+}
+
+/* ============================================================
+   CARD & DASHBOARD
+   ============================================================ */
 .card {
     border-radius: 12px;
     border: 1px solid var(--color-border);
     transition: all 0.2s ease;
+    background-color: #1a1a1a;
 }
 
 .card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
 }
 
 .card-body {
@@ -128,7 +197,9 @@ body {
 }
 
 label.form-label {
-    margin-bottom: 2px;
+    margin-bottom: 5px;
+    color: #e2e8f0;
+    font-weight: 500;
 }
 
 .container-fluid {
@@ -137,7 +208,7 @@ label.form-label {
 }
 
 .dashboard-card {
-    background: #fff;
+    background: #1a1a1a;
 }
 
 .dashboard-card h6 {
@@ -150,6 +221,7 @@ label.form-label {
 .dashboard-card h2 {
     font-weight: 600;
     margin: 0;
+    color: #fff;
 }
 
 .card-indicator {
@@ -165,6 +237,7 @@ label.form-label {
 
 .page-header h3 {
     font-weight: 600;
+    color: #fff;
 }
 
 .page-header p {
@@ -172,10 +245,9 @@ label.form-label {
     color: var(--color-text-muted);
 }
 
-.table-modern tbody tr {
-    transition: background 0.15s ease;
-}
-
+/* ============================================================
+   NAVBAR & SIDEBAR
+   ============================================================ */
 .navbar-modern {
     background: var(--color-sidebar);
     color: #fff;
@@ -349,7 +421,7 @@ label.form-label {
     position: sticky;
     bottom: 0;
     z-index: 1030;
-    background: #fff;
+    background: #111111; 
     border-top: 1px solid var(--color-border);
     padding: 12px 20px;
     margin-top: 24px;
@@ -359,6 +431,9 @@ label.form-label {
     min-width: 110px;
 }
 
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 @media (max-width: 768px) {
     .sticky-action-bar {
         padding: 12px;
@@ -367,9 +442,7 @@ label.form-label {
     .sticky-action-bar .btn {
         width: 100%;
     }
-}
 
-@media (max-width: 768px) {
     .sidebar {
         transform: translateX(-100%);
         z-index: 1050;

@@ -6,15 +6,6 @@
     --border: rgba(255,255,255,0.08);
 }
 
-/* ================= FIX Z-INDEX LAYER ================= */
-.sidebar {
-    z-index: 9999 !important; /* PALING ATAS */
-}
-
-.sidebar-overlay {
-    z-index: 9998 !important; /* DI BAWAH SIDEBAR */
-}
-
 /* ================= SIDEBAR CORE ================= */
 .sidebar {
     width: 260px;
@@ -30,6 +21,7 @@
     overflow-y: auto;
     color: #e5e7eb;
     transition: all 0.3s ease;
+    z-index: 1040;
 }
 
 /* OVERLAY */
@@ -42,20 +34,27 @@
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(3px);
     display: none;
+    z-index: 1045;
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
+/* ================= RESPONSIVE ================= */
+@media (max-width: 991.98px) {
     .sidebar {
         left: -260px;
+        z-index: 1050;
     }
 
     .sidebar.active {
         left: 0;
+        box-shadow: 10px 0 30px rgba(0,0,0,0.5);
     }
 
     .sidebar-overlay.active {
         display: block;
+    }
+
+    .btn-close-sidebar {
+        display: block !important;
     }
 }
 
@@ -88,10 +87,6 @@
     cursor: pointer;
 }
 
-@media (max-width: 768px) {
-    .btn-close-sidebar { display: block; }
-}
-
 /* NAV */
 .sidebar-section {
     font-size: 11px;
@@ -112,8 +107,25 @@
     transition: all 0.2s ease;
 }
 
-.sidebar .link-inner { display: flex; align-items: center; gap: 12px; }
-.sidebar i { font-size: 18px; }
+/* 🔥 SEMUA ICON JADI RAPI */
+.sidebar .nav-link i {
+    margin-right: 14px; /* jarak icon ke teks */
+    min-width: 20px;   /* biar rata */
+    text-align: center;
+    font-size: 18px;
+}
+
+/* KHUSUS link-inner tetap rapih */
+.sidebar .link-inner {
+    display: flex;
+    align-items: center;
+}
+
+/* SUBMENU */
+.sidebar .collapse .nav-link {
+    font-size: 13px;
+    padding-left: 38px;
+}
 
 /* ICON COLORS */
 .icon-blue { color: #60a5fa !important; }
@@ -122,23 +134,23 @@
 .icon-red { color: #f87171 !important; }
 .icon-purple { color: #a78bfa !important; }
 
-/* HOVER */
+/* ACTIVE */
 .sidebar .nav-link:hover,
 .sidebar .nav-link.active {
     background: #2563eb !important;
     color: #ffffff !important;
 }
 
-.sidebar .nav-link.active i { color: #ffffff !important; }
-
-/* SUBMENU */
-.sidebar .collapse .nav-link {
-    font-size: 13px;
-    padding-left: 38px;
+.sidebar .nav-link.active i {
+    color: #ffffff !important;
 }
 
 /* FOOTER */
-.sidebar-footer { margin-top: auto; padding-top: 20px; }
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
 .sidebar-footer button {
     width: 100%;
     padding: 10px;
@@ -176,11 +188,9 @@
 
         @if(auth()->user()->role === 'admin')
             <div class="sidebar-section">ADMIN PANEL</div>
-            
             @php
                 $isMasterOpen = request()->is('admin/users*') || request()->is('admin/data_siswa*') || request()->is('admin/kategori*') || request()->is('admin/buku*');
             @endphp
-
             <li>
                 <a class="nav-link" data-bs-toggle="collapse" href="#adminMenu">
                     <span class="link-inner"><i class="bi bi-folder2-open icon-purple"></i> Master Data</span>
@@ -195,7 +205,6 @@
                     </ul>
                 </div>
             </li>
-
             <li><a href="{{ route('admin.peminjaman.index') }}" class="nav-link {{ request()->is('admin/peminjaman*') ? 'active' : '' }}"><i class="bi bi-journal-check icon-blue"></i> Peminjaman</a></li>
             <li><a href="{{ route('admin.pengembalian.index') }}" class="nav-link {{ request()->is('admin/pengembalian*') ? 'active' : '' }}"><i class="bi bi-arrow-return-left icon-green"></i> Pengembalian</a></li>
             <li><a href="{{ route('admin.denda.index') }}" class="nav-link {{ request()->is('admin/denda*') ? 'active' : '' }}"><i class="bi bi-cash-coin icon-yellow"></i> Denda</a></li>
@@ -205,11 +214,9 @@
 
         @if(auth()->user()->role === 'peminjam')
             <div class="sidebar-section">USER PANEL</div>
-            
             @php
                 $isAktivitasOpen = request()->is('peminjam/kategori*') || request()->is('peminjam/peminjaman*') || request()->is('peminjam/denda*');
             @endphp
-
             <li>
                 <a class="nav-link" data-bs-toggle="collapse" href="#peminjamMenu">
                     <span class="link-inner"><i class="bi bi-grid-1x2 icon-green"></i> Aktivitas</span>
@@ -236,4 +243,3 @@
         <button onclick="document.getElementById('logout-form').submit()">Logout</button>
     </div>
 </aside>
-

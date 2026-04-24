@@ -3,6 +3,25 @@
 @section('title', 'Detail Peminjaman')
 
 @section('content')
+<style>
+    .table-modern {
+        background: #181818;
+        color: #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .table-modern thead {
+        background: #1f1f1f;
+    }
+
+    .table-modern th {
+        background: #111111 !important;
+        font-weight: 600;
+        font-size: 13px;
+        border-bottom: 1px solid #2a2a2a;
+    }
+</style>
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h3 class="mb-1">Detail Peminjaman Buku</h3>
