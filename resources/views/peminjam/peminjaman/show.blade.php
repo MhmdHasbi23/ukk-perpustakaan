@@ -31,7 +31,6 @@ $colors = [
 
 <div class="row g-4">
 
-    <!-- PROFIL -->
     <div class="col-lg-4">
         <div class="card text-center">
             <div class="card-body">
@@ -51,7 +50,6 @@ $colors = [
         </div>
     </div>
 
-    <!-- INFORMASI PEMINJAMAN -->
     <div class="col-lg-8">
         <div class="card">
             <div class="card-body">
@@ -69,7 +67,7 @@ $colors = [
                         <label class="form-label small text-muted">Status</label>
                         <div>
                             <span
-                                class="badge bg-{{ $colors[$peminjaman->status] }} bg-opacity-10 text-{{ $colors[$peminjaman->status] }}">
+                                class="badge bg-{{ $colors[$peminjaman->status] ?? 'secondary' }} bg-opacity-10 text-{{ $colors[$peminjaman->status] ?? 'secondary' }}">
                                 {{ ucfirst($peminjaman->status) }}
                             </span>
                         </div>
@@ -91,7 +89,6 @@ $colors = [
         </div>
     </div>
 
-    <!-- DATA BUKU -->
     <div class="col-12">
         <div class="card">
             <div class="card-body">
@@ -125,12 +122,11 @@ $colors = [
         </div>
     </div>
 
-    <!-- PENGEMBALIAN -->
     <div class="col-12">
         <div class="card">
             <div class="card-body">
 
-                <h6 class="fw-semibold mb-3">Data Pengembalian</h6>
+                <h6 class="fw-semibold mb-3">Data Pengembalian & Denda</h6>
 
                 @if($peminjaman->pengembalian)
 
@@ -175,18 +171,12 @@ $colors = [
                                     </div>
                                 </td>
 
-                                <!-- BAIK -->
                                 <td class="text-center">
-                                    @if($item->qty_baik > 0)
                                     <span class="badge bg-success bg-opacity-10 text-success">
                                         {{ $item->qty_baik }}
                                     </span>
-                                    @else
-                                    <span class="text-muted">0</span>
-                                    @endif
                                 </td>
 
-                                <!-- RUSAK -->
                                 <td class="text-center">
                                     @if($item->qty_rusak > 0)
                                     <span class="badge bg-warning bg-opacity-10 text-warning">
@@ -197,7 +187,6 @@ $colors = [
                                     @endif
                                 </td>
 
-                                <!-- HILANG -->
                                 <td class="text-center">
                                     @if($item->qty_hilang > 0)
                                     <span class="badge bg-danger bg-opacity-10 text-danger">
@@ -208,7 +197,6 @@ $colors = [
                                     @endif
                                 </td>
 
-                                <!-- DENDA -->
                                 <td>
                                     Rp {{ number_format($item->denda,0,',','.') }}
                                 </td>
@@ -218,31 +206,30 @@ $colors = [
                     </table>
                 </div>
 
-                <div class="mt-3">
-                    <div class="fw-semibold">
-                        Total Denda:
-                        <span class="text-danger">
-                            Rp {{ number_format($peminjaman->total_denda,0,',','.') }}
-                        </span>
-                    </div>
-
-                    <div class="mt-1">
-                        Status:
-                        <span class="badge bg-{{ 
-                            $peminjaman->status_denda == 'lunas' ? 'success' : 
-                            ($peminjaman->status_denda == 'belum' ? 'danger' : 'secondary') 
-                        }} bg-opacity-10 text-{{ 
-                            $peminjaman->status_denda == 'lunas' ? 'success' : 
-                            ($peminjaman->status_denda == 'belum' ? 'danger' : 'secondary') 
-                        }}">
-                            {{ ucfirst($peminjaman->status_denda) }}
-                        </span>
+                <div class="mt-4 p-3 border-top bg-light bg-opacity-10 rounded">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <div class="fw-semibold text-muted small">TOTAL DENDA YANG HARUS DIBAYAR:</div>
+                            <h3 class="text-danger fw-bold mb-0">
+                                Rp {{ number_format($peminjaman->total_denda, 0, ',', '.') }}
+                            </h3>
+                        </div>
+                        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                            <div class="mb-1 small text-muted">Status Pembayaran:</div>
+                            <span class="badge bg-{{ 
+                                $peminjaman->status_denda == 'lunas' ? 'success' : 
+                                ($peminjaman->status_denda == 'belum' ? 'danger' : 'secondary') 
+                            }} px-3 py-2">
+                                {{ strtoupper($peminjaman->status_denda) }}
+                            </span>
+                        </div>
                     </div>
                 </div>
 
                 @else
                 <div class="text-center text-muted py-4">
-                    Belum ada data pengembalian
+                    <i class="fas fa-info-circle mb-2 d-block"></i>
+                    Belum ada data pengembalian. Data denda akan muncul setelah buku dikembalikan.
                 </div>
                 @endif
 
@@ -250,7 +237,6 @@ $colors = [
         </div>
     </div>
 
-    <!-- DATA SISWA -->
     <div class="col-12">
         <div class="card">
             <div class="card-body">
@@ -327,7 +313,6 @@ $colors = [
         </div>
     </div>
 
-    <!-- AKSI PEMINJAM -->
     @if($peminjaman->status === 'menunggu')
     <div class="col-12 text-end">
         <form id="formBatal" action="{{ route('peminjam.peminjaman.batal', $peminjaman->id) }}" method="POST">

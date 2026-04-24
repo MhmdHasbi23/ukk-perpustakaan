@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
 
-<body class="bg-light">
+<body class="bg-dark">
     @include('components.alert')
 
     @yield('content')

@@ -181,7 +181,7 @@ a:hover {
 
 </style>
 
-<div class="auth-wrapper">
+<div class="auth-wrapper" style="background-color: #111111;">
     <div class="auth-card">
         <div class="auth-left d-none d-md-flex">
             <div class="auth-overlay">
